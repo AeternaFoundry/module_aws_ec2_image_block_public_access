@@ -3,5 +3,12 @@ resource "aws_ec2_image_block_public_access" "ec2_image_block_public_accesses" {
 
   state  = each.value.state
   region = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      update = timeouts.value.update
+    }
+  }
 }
 
